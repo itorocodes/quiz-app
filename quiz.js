@@ -121,11 +121,11 @@ document.getElementById('my-action-button').addEventListener('click', () => {
     const isDesktopApp = typeof window !== 'undefined' && window.process && window.process.type;
 
     if (isDesktopApp) {
-        // 🖥️ Desktop App Behavior: Call your Electron backend safely
+       
         const { ipcRenderer } = require('electron');
         ipcRenderer.send('perform-native-task');
     } else {
-        // 🌐 Regular Browser Behavior: Provide a web fallback or a friendly alert
+        
         console.log("Running as a portfolio web demo.");
         alert("This feature simulates saving a file locally! Download the desktop version for full access.");
     }
