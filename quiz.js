@@ -1,3 +1,4 @@
+console.log("quiz.js loaded");
 const questions = [
     { question: "What is the capital of Nigeria?", answer: "abuja" },
     { question: "What gas do plants absorb during photosynthesis?", answer: "carbon dioxide" },
@@ -22,7 +23,12 @@ const questionElement = document.getElementById("question");
 const answerInput = document.getElementById("answer");
 const button = document.getElementById("main-btn");
 const note = document.querySelector(".note");
-const timerElement = document.getElementById("timer");
+let timerElement = document.getElementById("timer");
+if (!timerElement) {
+    timerElement = document.createElement("p");
+    timerElement.id = "timer";
+    questionElement.parentNode.insertBefore(timerElement, questionElement);
+}
 
 function updateTimerDisplay() {
     const minutes = Math.floor(timeLeft / 60);
