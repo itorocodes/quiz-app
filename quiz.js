@@ -142,23 +142,4 @@ function showFinalScore(timeUp = false) {
 }
 // Start the quiz
 showQuestion();
-
-
-
-// Inside your renderer.js or frontend script
-document.getElementById('my-action-button').addEventListener('click', () => {
-
-    // Check if running inside the actual desktop app
-    const isDesktopApp = typeof window !== 'undefined' && window.process && window.process.type;
-
-    if (isDesktopApp) {
-       
-        const { ipcRenderer } = require('electron');
-        ipcRenderer.send('perform-native-task');
-    } else {
-        
-        console.log("Running as a portfolio web demo.");
-        alert("This feature simulates saving a file locally! Download the desktop version for full access.");
-    }
-});
 startTimer();
