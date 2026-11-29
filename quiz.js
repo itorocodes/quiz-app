@@ -22,7 +22,6 @@ let quizFinished = false;
 const questionElement = document.getElementById("question");
 const answerInput = document.getElementById("answer");
 const button = document.getElementById("main-btn");
-const note = document.querySelector(".note");
 let timerElement = document.getElementById("timer");
 if (!timerElement) {
     timerElement = document.createElement("p");
@@ -56,7 +55,6 @@ function showQuestion() {
     answerInput.disabled = false;
     answerInput.style.display = "block";
 
-    note.style.display = "block";
     button.textContent = "Next Question";
 }
 
@@ -90,7 +88,6 @@ function showFinalScore(timeUp) {
 
     answerInput.style.display = "none";
     button.style.display = "none";
-    note.style.display = "none";
     timerElement.style.display = "none";
 }
 
