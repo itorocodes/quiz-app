@@ -142,7 +142,7 @@ function showFinalScore(timeUp = false) {
 }
 // Start the quiz
 showQuestion();
-startTimer();
+
 
 
 // Inside your renderer.js or frontend script
@@ -161,4 +161,4 @@ document.getElementById('my-action-button').addEventListener('click', () => {
         alert("This feature simulates saving a file locally! Download the desktop version for full access.");
     }
 });
-
+startTimer();
