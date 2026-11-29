@@ -1,66 +1,27 @@
-
 const questions = [
-    {
-        question: "What is the capital of Nigeria?",
-        answer: "abuja"
-    },
-    {
-        question: "What gas do plants absorb during photosynthesis?",
-        answer: "Carbon dioxide"
-    },
-    {
-        question: "What is the basic unit of life?",
-        answer: "Cell"
-    },
-    {
-        question: "Which organ pumps blood around the body?",
-        answer: "Heart"
-    },
-    {
-        question: "What is the chemical formula for water?",
-        answer: "H2O"
-    },
-    {
-      question: "What is the largest planet in our solar system?",
-        answer: "jupiter"
-    },
-    {
-      question: "How many continents are there?",
-        answer: "7"
-    },
-    {
-      question: "What is the chemical symbol for water?",
-        answer: "H2O"
-    },
-    {
-      question: "Which animal is called the “king of the jungle”?",
-        answer: "lion"
-    },
-    {
-      question: "Which planet is known as the Red Planet?",
-        answer: "mars"
-    },
-    {
-      question: "Which planet is known as the Red Planet?",
-        answer: "mars"
-    },
-    {
-      question: "What is the largest animal on Earth?",
-        answer: "blue whale"
-    },
-    {
-      question: "What is the fastest land animal?",
-        answer: "itoro akpan"
-    }
+    { question: "What is the capital of Nigeria?", answer: "abuja" },
+    { question: "What gas do plants absorb during photosynthesis?", answer: "carbon dioxide" },
+    { question: "What is the basic unit of life?", answer: "cell" },
+    { question: "Which organ pumps blood around the body?", answer: "heart" },
+    { question: "What is the chemical formula for water?", answer: "h2o" },
+    { question: "What is the largest planet in our solar system?", answer: "jupiter" },
+    { question: "How many continents are there?", answer: "7" },
+    { question: "Which animal is called the king of the jungle?", answer: "lion" },
+    { question: "Which planet is known as the Red Planet?", answer: "mars" },
+    { question: "What is the largest animal on Earth?", answer: "blue whale" },
+    { question: "What is the fastest land animal?", answer: "cheetah" }
 ];
 
 let currentQuestion = 0;
 let score = 0;
-//timer
-let timeLeft = 180; 
-let timerId;
+let timeLeft = 180; // 3 minutes
+let timerId = null;
 let quizFinished = false;
 
+const questionElement = document.getElementById("question");
+const answerInput = document.getElementById("answer");
+const button = document.getElementById("main-btn");
+const note = document.querySelector(".note");
 const timerElement = document.getElementById("timer");
 
 function updateTimerDisplay() {
@@ -76,17 +37,11 @@ function startTimer() {
         updateTimerDisplay();
 
         if (timeLeft <= 0) {
-            showFinalScore(true); 
+            showFinalScore(true);
         }
     }, 1000);
 }
 
-const questionElement = document.getElementById("question");
-const answerInput = document.getElementById("answer");
-const button = document.getElementById("main-btn");
-const note = document.querySelector(".note");
-
-// Display the current question
 function showQuestion() {
     questionElement.textContent =
         `Question ${currentQuestion + 1}: ${questions[currentQuestion].question}`;
@@ -99,34 +54,26 @@ function showQuestion() {
     button.textContent = "Next Question";
 }
 
-// Submit answer and immediately move forward
 button.addEventListener("click", function () {
+    if (quizFinished) return;
+
     const userAnswer = answerInput.value.trim();
+    if (userAnswer === "") return;
 
-    // Don't continue if the answer is empty
-    if (userAnswer === "") {
-        return;
-    }
-
-    const correctAnswer = questions[currentQuestion].answer;
-
-    // Mark the answer silently
-    if (userAnswer.toLowerCase() === correctAnswer.toLowerCase()) {
+    if (userAnswer.toLowerCase() === questions[currentQuestion].answer.toLowerCase()) {
         score++;
     }
 
-    // Move to the next question immediately
     currentQuestion++;
 
     if (currentQuestion < questions.length) {
         showQuestion();
     } else {
-        showFinalScore();
+        showFinalScore(false);
     }
 });
 
-// Show score at the end
-function showFinalScore(timeUp = false) {
+function showFinalScore(timeUp) {
     if (quizFinished) return;
     quizFinished = true;
     clearInterval(timerId);
@@ -140,6 +87,7 @@ function showFinalScore(timeUp = false) {
     note.style.display = "none";
     timerElement.style.display = "none";
 }
+
 // Start the quiz
 showQuestion();
 startTimer();
