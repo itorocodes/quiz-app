@@ -41,7 +41,7 @@
     border-radius: 10px;
     outline: none;
     background-color: #eeebd4;
-    font-family: 'Felipa' ;
+    font-family: 'Shadows Into Light' ;
     font-size: 30px;
 
 }
@@ -66,6 +66,12 @@
 
 .note {
     font-family: 'Shadows Into Light', cursive;
+    font-size: 20px;
+    margin-top: 30px;
+    color: #F5EBDC;
+}
+#timer{
+     font-family: 'Shadows Into Light', cursive;
     font-size: 20px;
     margin-top: 30px;
     color: #F5EBDC;
