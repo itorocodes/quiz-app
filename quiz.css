@@ -58,6 +58,7 @@
     background-color: #eeebd4;
     font-family: 'Rubik Iso';
     color: #6b6a69;
+    align-items: center;
 }
 
 .main-btn:hover {
