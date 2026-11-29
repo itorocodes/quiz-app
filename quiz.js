@@ -56,6 +56,30 @@ const questions = [
 
 let currentQuestion = 0;
 let score = 0;
+//timer
+let timeLeft = 180; 
+let timerId;
+let quizFinished = false;
+
+const timerElement = document.getElementById("timer");
+
+function updateTimerDisplay() {
+    const minutes = Math.floor(timeLeft / 60);
+    const seconds = String(timeLeft % 60).padStart(2, "0");
+    timerElement.textContent = `Time left: ${minutes}:${seconds}`;
+}
+
+function startTimer() {
+    updateTimerDisplay();
+    timerId = setInterval(function () {
+        timeLeft--;
+        updateTimerDisplay();
+
+        if (timeLeft <= 0) {
+            showFinalScore(true); 
+        }
+    }, 1000);
+}
 
 const questionElement = document.getElementById("question");
 const answerInput = document.getElementById("answer");
@@ -102,16 +126,23 @@ button.addEventListener("click", function () {
 });
 
 // Show score at the end
-function showFinalScore() {
-    questionElement.textContent =
-        `You're done with this quiz you scored ${score} out of ${questions.length}.`;
+function showFinalScore(timeUp = false) {
+    if (quizFinished) return;
+    quizFinished = true;
+    clearInterval(timerId);
+
+    questionElement.textContent = timeUp
+        ? `Time's up! You scored ${score} out of ${questions.length}.`
+        : `You're done with this quiz, you scored ${score} out of ${questions.length}.`;
 
     answerInput.style.display = "none";
     button.style.display = "none";
     note.style.display = "none";
+    timerElement.style.display = "none";
 }
 // Start the quiz
 showQuestion();
+startTimer();
 
 
 // Inside your renderer.js or frontend script
